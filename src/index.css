@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--vl-font-ui, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+  --font-display: var(--vl-font-display, "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --vl-bg: #0b0f17;
+  --vl-surface: #111827;
+  --vl-surface-2: #0e1420;
+  --vl-elevated: #161f30;
+  --vl-accent: #f59e0b;
+  --vl-accent-hover: #fbbf24;
+  --vl-accent-text: #0f172a;
+  --vl-text: #e6ecf5;
+  --vl-chat-bg: #111827;
+  --vl-chat-input-bg: #0e1420;
+  --vl-chat-self-bg: #3b2f1c;
+  --vl-chat-self-text: #e6ecf5;
+  --vl-chat-friend-bg: #161f30;
+  --vl-chat-friend-text: #e6ecf5;
+  --vl-chat-accent: #f59e0b;
+  --vl-chat-accent-hover: #fbbf24;
+  --vl-chat-accent-text: #0f172a;
+  --vl-font-ui: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --vl-font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --vl-font-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--vl-font-scale, 1));
+}
+
+body {
+  font-family: var(--vl-font-ui);
+  background-color: var(--vl-bg);
+  color: var(--vl-text);
+  overflow: hidden;
+}
+
+/* Dynamic theme hooks applied seamlessly over core surface & accent tokens */
+.vl-theme-root .bg-\[\#0B0F17\] {
+  background-color: var(--vl-bg) !important;
+}
+.vl-theme-root .bg-\[\#111827\] {
+  background-color: var(--vl-surface) !important;
+}
+.vl-theme-root .bg-\[\#0E1420\],
+.vl-theme-root .bg-\[\#0E1420\]\/90,
+.vl-theme-root .bg-\[\#0E1420\]\/70 {
+  background-color: var(--vl-surface-2) !important;
+}
+.vl-theme-root .bg-\[\#161F30\],
+.vl-theme-root .bg-\[\#1B2436\] {
+  background-color: var(--vl-elevated) !important;
+}
+.vl-theme-root .bg-amber-500 {
+  background-color: var(--vl-accent) !important;
+  color: var(--vl-accent-text) !important;
+}
+.vl-theme-root .bg-amber-500\/15 {
+  background-color: color-mix(in srgb, var(--vl-accent) 16%, transparent) !important;
+}
+.vl-theme-root .bg-amber-500\/10 {
+  background-color: color-mix(in srgb, var(--vl-accent) 11%, transparent) !important;
+}
+.vl-theme-root .hover\:bg-amber-400:hover {
+  background-color: var(--vl-accent-hover) !important;
+}
+.vl-theme-root .text-amber-400,
+.vl-theme-root .text-amber-300 {
+  color: var(--vl-accent) !important;
+}
+.vl-theme-root .hover\:text-amber-400:hover,
+.vl-theme-root .hover\:text-amber-300:hover,
+.vl-theme-root .hover\:text-amber-200:hover {
+  color: var(--vl-accent-hover) !important;
+}
+.vl-theme-root .border-amber-400 {
+  border-color: var(--vl-accent) !important;
+}
+.vl-theme-root .border-amber-400\/70 {
+  border-color: color-mix(in srgb, var(--vl-accent) 70%, transparent) !important;
+}
+.vl-theme-root .border-amber-500\/60 {
+  border-color: color-mix(in srgb, var(--vl-accent) 60%, transparent) !important;
+}
+.vl-theme-root .border-amber-500\/40,
+.vl-theme-root .border-amber-500\/35,
+.vl-theme-root .border-amber-500\/30 {
+  border-color: color-mix(in srgb, var(--vl-accent) 40%, transparent) !important;
+}
+.vl-theme-root .hover\:border-amber-400\/60:hover {
+  border-color: color-mix(in srgb, var(--vl-accent) 60%, transparent) !important;
+}
+.vl-theme-root .focus\:border-amber-500\/70:focus {
+  border-color: color-mix(in srgb, var(--vl-accent) 70%, transparent) !important;
+}
+
+/* Dedicated customizable Chat Panel classes (follow main theme or user custom chat colors) */
+.vl-chat-panel {
+  background-color: var(--vl-chat-bg) !important;
+  color: var(--vl-text);
+}
+.vl-chat-bar {
+  background-color: var(--vl-chat-input-bg) !important;
+}
+.vl-chat-bubble-self {
+  background-color: var(--vl-chat-self-bg) !important;
+  color: var(--vl-chat-self-text) !important;
+  border: 1px solid color-mix(in srgb, var(--vl-chat-accent) 42%, transparent) !important;
+}
+.vl-chat-bubble-friend {
+  background-color: var(--vl-chat-friend-bg) !important;
+  color: var(--vl-chat-friend-text) !important;
+  border: 1px solid color-mix(in srgb, var(--vl-chat-friend-text) 14%, transparent) !important;
+}
+.vl-chat-accent-text {
+  color: var(--vl-chat-accent) !important;
+}
+.vl-chat-accent-btn {
+  background-color: var(--vl-chat-accent) !important;
+  color: var(--vl-chat-accent-text) !important;
+}
+.vl-chat-accent-btn:hover {
+  background-color: var(--vl-chat-accent-hover) !important;
+}
+.vl-chat-quote {
+  border-left: 2px solid var(--vl-chat-accent) !important;
+  background-color: rgba(0, 0, 0, 0.22);
+}
+.vl-chat-link-hint {
+  background-color: color-mix(in srgb, var(--vl-chat-accent) 14%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--vl-chat-accent) 38%, transparent) !important;
+  color: var(--vl-chat-accent) !important;
+}
+.vl-chat-input:focus {
+  border-color: color-mix(in srgb, var(--vl-chat-accent) 75%, transparent) !important;
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vl-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233046;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334666;
+}
